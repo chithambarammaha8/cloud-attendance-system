@@ -122,3 +122,19 @@ http://127.0.0.1:5000
 This project was developed as a college team project to simplify student attendance management using web technologies.
 
 **GitHub Repository:** [Cloud-Based Student Attendance System](https://github.com/chithambarammaha8/cloud-attendance-system)
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Add Student
+![Add Student](screenshots/add-student.png)
+
+### Mark Attendance
+![Mark Attendance](screenshots/mark-attendance.png)
+
+### View Attendance
+![View Attendance](screenshots/view-attendance.png)
+
+### Attendance Percentage
+![Attendance Percentage](screenshots/attendance-percentage.png)
