@@ -1,35 +1,136 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>View Attendance</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e40af;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        h2 {
+            color: #1e40af;
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .present {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .absent {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Attendance Records</h1>
+    <header>
+        <h1>Cloud Attendance System</h1>
+        <p>Student Attendance Management</p>
+    </header>
 
-    <table border="1">
-        <tr>
-            <th>ID</th>
-            <th>Student ID</th>
-            <th>Date</th>
-            <th>Status</th>
-        </tr>
+    <div class="container">
 
-        {% for record in attendance %}
-        <tr>
-            <td>{{ record[0] }}</td>
-            <td>{{ record[1] }}</td>
-            <td>{{ record[2] }}</td>
-            <td>{{ record[3] }}</td>
-        </tr>
-        {% endfor %}
+        <h2>Attendance Records</h2>
 
-    </table>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Student ID</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
 
-    <br>
+            {% for record in attendance %}
+            <tr>
+                <td>{{ record[0] }}</td>
+                <td>{{ record[1] }}</td>
+                <td>{{ record[2] }}</td>
 
-    <a href="/">Back to Students</a>
+                <td>
+                    {% if record[3] == 'Present' %}
+                        <span class="present">Present</span>
+                    {% else %}
+                        <span class="absent">Absent</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <a href="/" class="back">← Back to Dashboard</a>
+
+    </div>
 
 </body>
 </html>

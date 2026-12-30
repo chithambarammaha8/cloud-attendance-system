@@ -1,38 +1,131 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Add Student</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e40af;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #1e40af;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1d4ed8;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            background: #1d4ed8;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3a8a;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .container {
+                margin: 20px;
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Add Student</h1>
+    <header>
+        <h1>Cloud Attendance System</h1>
+        <p>Student Attendance Management</p>
+    </header>
 
-    <form method="POST">
+    <div class="container">
 
-        <label>Name:</label>
-        <input type="text" name="name" required>
-        <br><br>
+        <h2>Add New Student</h2>
 
-        <label>Register Number:</label>
-        <input type="text" name="register_no" required>
-        <br><br>
+        <form method="POST">
 
-        <label>Department:</label>
-        <input type="text" name="department" required>
-        <br><br>
+            <label>Name:</label>
+            <input type="text" name="name" placeholder="Enter student name" required>
 
-        <label>Year:</label>
-        <input type="number" name="year" required>
-        <br><br>
+            <label>Register Number:</label>
+            <input type="text" name="register_no" placeholder="Enter register number" required>
 
-        <button type="submit">Add Student</button>
+            <label>Department:</label>
+            <input type="text" name="department" placeholder="Enter department" required>
 
-    </form>
+            <label>Year:</label>
+            <input type="number" name="year" min="1" max="5" placeholder="Enter year" required>
 
-    <br>
+            <button type="submit">Add Student</button>
 
-    <a href="/">Back to Students</a>
+        </form>
+
+        <a href="/" class="back">← Back to Dashboard</a>
+
+    </div>
 
 </body>
 </html>

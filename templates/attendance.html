@@ -1,48 +1,147 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mark Attendance</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e40af;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #1e40af;
+        }
+
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: bold;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            background: #1d4ed8;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3a8a;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 20px;
+            background: #fef3c7;
+            color: #92400e;
+            border-radius: 6px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 22px;
+            }
+
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Mark Attendance</h1>
+    <header>
+        <h1>Cloud Attendance System</h1>
+        <p>Student Attendance Management</p>
+    </header>
 
-    <form method="POST">
+    <div class="container">
 
-        <label>Student:</label>
+        <h2>Mark Attendance</h2>
 
-        <select name="student_id" required>
-            {% for student in students %}
-                <option value="{{ student[0] }}">
-                    {{ student[1] }} - {{ student[2] }}
-                </option>
-            {% endfor %}
-        </select>
+        {% if message %}
+            <div class="message">
+                <strong>{{ message }}</strong>
+            </div>
+        {% endif %}
 
-        <br><br>
+        <form method="POST">
 
-        <label>Date:</label>
-        <input type="date" name="date" required>
+            <label>Student:</label>
 
-        <br><br>
+            <select name="student_id" required>
+                {% for student in students %}
+                    <option value="{{ student[0] }}">
+                        {{ student[1] }} - {{ student[2] }}
+                    </option>
+                {% endfor %}
+            </select>
 
-        <label>Status:</label>
+            <label>Date:</label>
+            <input type="date" name="date" required>
 
-        <select name="status" required>
-            <option value="Present">Present</option>
-            <option value="Absent">Absent</option>
-        </select>
+            <label>Status:</label>
 
-        <br><br>
+            <select name="status" required>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
 
-        <button type="submit">Mark Attendance</button>
+            <button type="submit">Mark Attendance</button>
 
-    </form>
+        </form>
 
-    <br>
+        <a href="/" class="back">← Back to Dashboard</a>
 
-    <a href="/">Back to Students</a>
+    </div>
 
 </body>
 </html>

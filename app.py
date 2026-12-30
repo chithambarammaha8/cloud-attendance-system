@@ -60,22 +60,39 @@ def attendance():
     connection = get_connection()
     cursor = connection.cursor()
 
+    message = ""
+
     if request.method == "POST":
 
         student_id = request.form["student_id"]
         date = request.form["date"]
         status = request.form["status"]
 
+        # Check whether attendance already exists
         cursor.execute(
             """
-            INSERT INTO attendance
-            (student_id, date, status)
-            VALUES (%s, %s, %s)
+            SELECT * FROM attendance
+            WHERE student_id = %s AND date = %s
             """,
-            (student_id, date, status)
+            (student_id, date)
         )
 
-        connection.commit()
+        existing_record = cursor.fetchall()
+
+        if existing_record:
+            message = "Attendance already marked for this student on this date!"
+        else:
+            cursor.execute(
+                """
+                INSERT INTO attendance
+                (student_id, date, status)
+                VALUES (%s, %s, %s)
+                """,
+                (student_id, date, status)
+            )
+
+            connection.commit()
+            message = "Attendance marked successfully!"
 
     cursor.execute("SELECT * FROM students")
     students = cursor.fetchall()
@@ -85,8 +102,10 @@ def attendance():
 
     return render_template(
         "attendance.html",
-        students=students
+        students=students,
+        message=message
     )
+
 
 
 # View Attendance
